@@ -809,5 +809,21 @@ document.addEventListener("click", function(event) {
 });
     
 </script>
+
+<!-- SUPABASE CONNECTION -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://wtvsbkriislclnvqoufy.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_h5pfQya4dKdpIb1G4_dpuA__sq0_sbJ";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+console.log("XasPay: Supabase connected!");
+</script>
+    
 </body>
 </html>
