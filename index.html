@@ -833,7 +833,9 @@ const supabaseClient = window.supabase.createClient(
 );
 
 console.log("XasPay: Supabase connected!");
-
+console.log("Register form:", document.getElementById("registerForm"));
+console.log("Login form:", document.getElementById("loginForm"));
+console.log("Supabase:", window.supabase);
 // XASPAY REGISTRATION
 document.getElementById("registerForm").addEventListener("submit", async function(event) {
     event.preventDefault();
