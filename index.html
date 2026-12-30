@@ -482,16 +482,21 @@ footer {
         </div>
     </div>
 </header>
+
 <!-- LOGIN MODAL -->
 <div class="modal" id="loginModal">
     <div class="modal-content">
         <button class="close-modal" onclick="closeModals()">×</button>
         <h2>Вход в XasPay</h2>
 
-        <input type="email" placeholder="Email">
-        <input type="password" placeholder="Пароль">
+        <form id="loginForm">
+            <input id="loginEmail" type="email" placeholder="Email" required>
+            <input id="loginPassword" type="password" placeholder="Пароль" required>
 
-        <button class="modal-submit">Войти</button>
+            <button type="submit" class="modal-submit">Войти</button>
+        </form>
+
+        <p id="loginMessage"></p>
 
         <div class="modal-switch" onclick="openRegister()">
             Нет аккаунта? Зарегистрироваться
@@ -505,17 +510,22 @@ footer {
         <button class="close-modal" onclick="closeModals()">×</button>
         <h2>Регистрация</h2>
 
-        <input type="text" placeholder="Имя пользователя">
-        <input type="email" placeholder="Email">
-        <input type="password" placeholder="Пароль">
+        <form id="registerForm">
+            <input id="registerUsername" type="text" placeholder="Имя пользователя" required>
+            <input id="registerEmail" type="email" placeholder="Email" required>
+            <input id="registerPassword" type="password" placeholder="Пароль (минимум 6 символов)" minlength="6" required>
 
-        <button class="modal-submit">Создать аккаунт</button>
+            <button type="submit" class="modal-submit">Создать аккаунт</button>
+        </form>
+
+        <p id="registerMessage"></p>
 
         <div class="modal-switch" onclick="openLogin()">
             Уже есть аккаунт? Войти
         </div>
     </div>
 </div>
+    
 <main class="container">
 
     <div class="search-wrapper">
@@ -823,6 +833,62 @@ const supabaseClient = window.supabase.createClient(
 );
 
 console.log("XasPay: Supabase connected!");
+
+// XASPAY REGISTRATION
+document.getElementById("registerForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const username = document.getElementById("registerUsername").value.trim();
+    const email = document.getElementById("registerEmail").value.trim();
+    const password = document.getElementById("registerPassword").value;
+    const message = document.getElementById("registerMessage");
+
+    message.textContent = "Создание аккаунта...";
+
+    const { data, error } = await supabaseClient.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+            data: {
+                username: username
+            }
+        }
+    });
+
+    if (error) {
+        message.textContent = error.message;
+        return;
+    }
+
+    message.textContent = data.session
+        ? "Аккаунт создан! Вы вошли."
+        : "Аккаунт создан! Проверьте почту для подтверждения.";
+});
+
+
+// XASPAY LOGIN
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+    const message = document.getElementById("loginMessage");
+
+    message.textContent = "Выполняется вход...";
+
+    const { error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
+
+    if (error) {
+        message.textContent = error.message;
+        return;
+    }
+
+    message.textContent = "Вы успешно вошли в XasPay!";
+});
+    
 </script>
     
 </body>
