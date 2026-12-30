@@ -1,209 +1,380 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>XasPay — Маркетплейс игровых ценностей и услуг</title>
-    <!-- Подключение Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XasPay — Digital Marketplace</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #100d18;
+    color: #ffffff;
+}
+
+header {
+    width: 100%;
+    background: #191323;
+    border-bottom: 1px solid #30213f;
+    padding: 17px 5%;
+}
+
+.nav {
+    max-width: 1250px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo .xas {
+    color: #ffffff;
+}
+
+.logo .pay {
+    color: #a020f0;
+}
+
+.header-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    font-weight: 600;
+    border-radius: 9px;
+}
+
+.login {
+    background: transparent;
+    border: 1px solid #a020f0;
+    color: white;
+    padding: 11px 22px;
+}
+
+.register {
+    background: #8b20d9;
+    color: white;
+    padding: 11px 22px;
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 35px 5%;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    background: #211a2d;
+    border: 1px solid #392749;
+    border-radius: 10px;
+    padding: 16px;
+    color: white;
+    outline: none;
+    font-size: 15px;
+}
+
+.search-box input:focus {
+    border-color: #a020f0;
+}
+
+.search-btn {
+    background: #9225df;
+    color: white;
+    padding: 0 25px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #28123d, #171023 70%);
+    border: 1px solid #46245f;
+    border-radius: 16px;
+    padding: 40px;
+    margin-bottom: 35px;
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin-bottom: 13px;
+}
+
+.hero p {
+    color: #c2b8cc;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.section-title {
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 38px;
+}
+
+.category {
+    background: #1d1728;
+    border: 1px solid #332440;
+    border-radius: 12px;
+    padding: 23px 15px;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.category:hover {
+    border-color: #a020f0;
+    transform: translateY(-3px);
+}
+
+.category .symbol {
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.category h3 {
+    font-size: 16px;
+}
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.game {
+    background: #1d1728;
+    border: 1px solid #332440;
+    border-radius: 12px;
+    padding: 19px;
+    text-align: center;
+    color: white;
+    font-weight: 600;
+}
+
+.game:hover {
+    border-color: #a020f0;
+}
+
+.offers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.offer {
+    background: #1d1728;
+    border: 1px solid #332440;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.offer h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.offer p {
+    color: #a99db5;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.price {
+    color: #b65bff;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.seller {
+    color: #91869c;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+footer {
+    border-top: 1px solid #30213f;
+    text-align: center;
+    padding: 25px;
+    color: #83788e;
+    margin-top: 45px;
+}
+
+@media (max-width: 700px) {
+    header {
+        padding: 15px 4%;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .header-buttons {
+        gap: 7px;
+    }
+
+    .login, .register {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .container {
+        padding: 25px 4%;
+    }
+
+    .hero {
+        padding: 27px 20px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .games {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .offers {
+        grid-template-columns: 1fr;
+    }
+
+    .search-btn {
+        padding: 0 15px;
+    }
+}
+</style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col">
 
-    <!-- Хэдер (Шапка сайта) -->
-    <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-            <!-- Логотип -->
-            <div class="flex items-center gap-2">
-                <span class="text-2xl font-black text-emerald-400">XasPay</span>
-            </div>
+<body>
 
-            <!-- Поиск -->
-            <div class="flex-1 max-w-xl hidden md:block">
-                <div class="relative">
-                    <input type="text" placeholder="Игры, золото, аккаунты, услуги..." class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-emerald-500 text-slate-200">
-                    <button class="absolute right-3 top-2.5 text-slate-400 hover:text-emerald-400">🔍</button>
-                </div>
-            </div>
-
-            <!-- Правая часть: Валюта, Продать, Профиль -->
-            <div class="flex items-center gap-3">
-                <!-- Переключатель валют -->
-                <select class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-slate-300 focus:outline-none">
-                    <option value="rub">₽ RUB</option>
-                    <option value="eur">€ EUR</option>
-                </select>
-
-                <!-- Кнопка Продать -->
-                <a href="#" class="bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-4 py-2 rounded-lg text-sm transition-colors hidden sm:block">
-                    + Продать
-                </a>
-
-                <!-- Профиль / Баланс -->
-                <div class="flex items-center gap-2 bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-lg cursor-pointer hover:border-slate-600">
-                    <span class="text-sm font-semibold text-emerald-400">0.00 ₽</span>
-                    <div class="w-7 h-7 bg-emerald-700 rounded-full flex items-center justify-center text-xs font-bold">👤</div>
-                </div>
-            </div>
+<header>
+    <div class="nav">
+        <div class="logo">
+            <span class="xas">Xas</span><span class="pay">Pay</span>
         </div>
-        <!-- Мобильный поиск -->
-        <div class="px-4 pb-3 md:hidden">
-            <input type="text" placeholder="Поиск по играм и товарам..." class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-emerald-500 text-slate-200">
+
+        <div class="header-buttons">
+            <button class="login">Войти</button>
+            <button class="register">Регистрация</button>
         </div>
-    </header>
+    </div>
+</header>
 
-    <!-- Основной контейнер -->
-    <main class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full grid grid-cols-1 lg:grid-cols-4 gap-6">
-        
-        <!-- Сайдбар категорий (Фильтры) -->
-        <aside class="lg:col-span-1 space-y-6">
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-                <h2 class="font-bold text-base mb-3 text-slate-200 border-b border-slate-800 pb-2">Популярные игры</h2>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="#" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-emerald-400 transition-colors"><span>Counter-Strike 2</span> <span class="text-xs text-slate-500">1.4k</span></a></li>
-                    <li><a href="#" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-emerald-400 transition-colors"><span>Dota 2</span> <span class="text-xs text-slate-500">980</span></a></li>
-                    <li><a href="#" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-emerald-400 transition-colors"><span>World of Warcraft</span> <span class="text-xs text-slate-500">450</span></a></li>
-                    <li><a href="#" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-emerald-400 transition-colors"><span>Steam (Аккаунты/Баланс)</span> <span class="text-xs text-slate-500">2.1k</span></a></li>
-                    <li><a href="#" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-emerald-400 transition-colors"><span>Valorant</span> <span class="text-xs text-slate-500">320</span></a></li>
-                </ul>
-            </div>
+<main class="container">
 
-            <!-- Фильтр по типу товара -->
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-                <h2 class="font-bold text-base mb-3 text-slate-200 border-b border-slate-800 pb-2">Категории товаров</h2>
-                <ul class="space-y-1 text-sm text-slate-400">
-                    <li><label class="flex items-center gap-2 p-1.5 hover:text-slate-200 cursor-pointer"><input type="checkbox" class="rounded bg-slate-800 border-slate-700 text-emerald-500 focus:ring-0"> Игровая валюта</label></li>
-                    <li><label class="flex items-center gap-2 p-1.5 hover:text-slate-200 cursor-pointer"><input type="checkbox" class="rounded bg-slate-800 border-slate-700 text-emerald-500 focus:ring-0"> Аккаунты</label></li>
-                    <li><label class="flex items-center gap-2 p-1.5 hover:text-slate-200 cursor-pointer"><input type="checkbox" class="rounded bg-slate-800 border-slate-700 text-emerald-500 focus:ring-0"> Предметы / Скины</label></li>
-                    <li><label class="flex items-center gap-2 p-1.5 hover:text-slate-200 cursor-pointer"><input type="checkbox" class="rounded bg-slate-800 border-slate-700 text-emerald-500 focus:ring-0"> Услуги / Буст</label></li>
-                </ul>
-            </div>
-        </aside>
+    <div class="search-box">
+        <input type="text" placeholder="Поиск игр и товаров...">
+        <button class="search-btn">Найти</button>
+    </div>
 
-        <!-- Лента товаров -->
-        <section class="lg:col-span-3 space-y-4">
-            <div class="flex items-center justify-between bg-slate-900 border border-slate-800 p-4 rounded-xl">
-                <h1 class="text-lg font-bold">Активные предложения</h1>
-                <div class="flex items-center gap-2 text-sm text-slate-400">
-                    <span>Сортировка:</span>
-                    <select class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-slate-200 text-xs focus:outline-none">
-                        <option>Сначала дешевле</option>
-                        <option>Сначала дороже</option>
-                        <option>По рейтингу продавца</option>
-                    </select>
-                </div>
-            </div>
+    <section class="hero">
+        <h1>Добро пожаловать на XasPay!</h1>
+        <p>
+            Торговая площадка цифровых товаров.
+            Покупай и продавай игровые товары,
+            валюту и аккаунты в одном месте.
+        </p>
+    </section>
 
-            <!-- Список товаров (Карточки) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                
-                <!-- Карточка товара 1 -->
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col justify-between hover:border-slate-700 transition-all">
-                    <div>
-                        <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
-                            <span class="bg-slate-800 px-2 py-0.5 rounded text-emerald-400 font-medium">Counter-Strike 2</span>
-                            <span>🇷🇺 СНГ продавец</span>
-                        </div>
-                        <h3 class="font-medium text-sm text-slate-200 mb-2 line-clamp-2">Баланс Steam 1000 руб (Гифт / Перевод) Быстро</h3>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
-                        <div class="flex items-center gap-2">
-                            <div class="w-6 h-6 bg-slate-700 rounded-full flex items-center justify-center text-xs">⭐</div>
-                            <div>
-                                <p class="text-xs font-medium text-slate-300">Trader_CIS <span class="text-emerald-400 font-bold">(500+)</span></p>
-                                <p class="text-[10px] text-emerald-500">● Онлайн</p>
-                            </div>
-                        </div>
-                        <div class="text-right">
-                            <span class="text-lg font-bold text-emerald-400">850 ₽</span>
-                        </div>
-                    </div>
-                </div>
+    <h2 class="section-title">Категории товаров</h2>
 
-                <!-- Карточка товара 2 -->
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col justify-between hover:border-slate-700 transition-all">
-                    <div>
-                        <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
-                            <span class="bg-slate-800 px-2 py-0.5 rounded text-emerald-400 font-medium">World of Warcraft</span>
-                            <span>🇪🇺 EU Сервер</span>
-                        </div>
-                        <h3 class="font-medium text-sm text-slate-200 mb-2 line-clamp-2">Золото Драконфлай / The War Within (100k)</h3>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
-                        <div class="flex items-center gap-2">
-                            <div class="w-6 h-6 bg-slate-700 rounded-full flex items-center justify-center text-xs">⭐</div>
-                            <div>
-                                <p class="text-xs font-medium text-slate-300">GoldMaster <span class="text-emerald-400 font-bold">(1.2k)</span></p>
-                                <p class="text-[10px] text-emerald-500">● Онлайн</p>
-                            </div>
-                        </div>
-                        <div class="text-right">
-                            <span class="text-lg font-bold text-emerald-400">4.50 €</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Карточка товара 3 -->
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col justify-between hover:border-slate-700 transition-all">
-                    <div>
-                        <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
-                            <span class="bg-slate-800 px-2 py-0.5 rounded text-emerald-400 font-medium">Dota 2</span>
-                            <span>🇷🇺 СНГ продавец</span>
-                        </div>
-                        <h3 class="font-medium text-sm text-slate-200 mb-2 line-clamp-2">Аркана на Phantom Assassin (Чистая)</h3>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
-                        <div class="flex items-center gap-2">
-                            <div class="w-6 h-6 bg-slate-700 rounded-full flex items-center justify-center text-xs">⭐</div>
-                            <div>
-                                <p class="text-xs font-medium text-slate-300">DotaShop <span class="text-emerald-400 font-bold">(89)</span></p>
-                                <p class="text-[10px] text-slate-500">○ Был недавно</p>
-                            </div>
-                        </div>
-                        <div class="text-right">
-                            <span class="text-lg font-bold text-emerald-400">1,890 ₽</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Карточка товара 4 -->
-                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col justify-between hover:border-slate-700 transition-all">
-                    <div>
-                        <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
-                            <span class="bg-slate-800 px-2 py-0.5 rounded text-emerald-400 font-medium">Steam</span>
-                            <span>🇪🇺 Турция / Аргентина</span>
-                        </div>
-                        <h3 class="font-medium text-sm text-slate-200 mb-2 line-clamp-2">Личный аккаунт Steam с почтой и первой покупкой</h3>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
-                        <div class="flex items-center gap-2">
-                            <div class="w-6 h-6 bg-slate-700 rounded-full flex items-center justify-center text-xs">⭐</div>
-                            <div>
-                                <p class="text-xs font-medium text-slate-300">AccountStore <span class="text-emerald-400 font-bold">(340)</span></p>
-                                <p class="text-[10px] text-emerald-500">● Онлайн</p>
-                            </div>
-                        </div>
-                        <div class="text-right">
-                            <span class="text-lg font-bold text-emerald-400">3.20 €</span>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Футер -->
-    <footer class="bg-slate-900 border-t border-slate-800 mt-auto py-6">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-            <p>&copy; 2026 XasPay. Все права защищены.</p>
-            <div class="flex gap-4">
-                <a href="#" class="hover:text-slate-200">Поддержка</a>
-                <a href="#" class="hover:text-slate-200">Правила сервиса</a>
-                <a href="#" class="hover:text-slate-200">Безопасность сделок</a>
-            </div>
+    <section class="categories">
+        <div class="category">
+            <div class="symbol">💰</div>
+            <h3>Игровая валюта</h3>
         </div>
-    </footer>
+
+        <div class="category">
+            <div class="symbol">👤</div>
+            <h3>Аккаунты</h3>
+        </div>
+
+        <div class="category">
+            <div class="symbol">🎮</div>
+            <h3>Игровые предметы</h3>
+        </div>
+
+        <div class="category">
+            <div class="symbol">⚡</div>
+            <h3>Услуги</h3>
+        </div>
+    </section>
+
+    <h2 class="section-title">Популярные игры</h2>
+
+    <section class="games">
+        <div class="game">Black Russia</div>
+        <div class="game">Grand Mobile</div>
+        <div class="game">Arizona RP</div>
+        <div class="game">Radmir RP</div>
+        <div class="game">GTA 5 RP</div>
+        <div class="game">MTA Province</div>
+        <div class="game">Majestic RP</div>
+        <div class="game">Другие игры</div>
+    </section>
+
+    <h2 class="section-title">Популярные предложения</h2>
+
+    <section class="offers">
+
+        <div class="offer">
+            <h3>Игровая валюта</h3>
+            <p>Пополнение игрового баланса</p>
+            <div class="price">от 5 €</div>
+            <div class="seller">Продавец: Seller01</div>
+        </div>
+
+        <div class="offer">
+            <h3>Игровой аккаунт</h3>
+            <p>Аккаунт с игровым прогрессом</p>
+            <div class="price">от 10 €</div>
+            <div class="seller">Продавец: Seller02</div>
+        </div>
+
+        <div class="offer">
+            <h3>Игровые услуги</h3>
+            <p>Помощь и услуги в играх</p>
+            <div class="price">от 3 €</div>
+            <div class="seller">Продавец: Seller03</div>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 XasPay — Digital Marketplace
+</footer>
 
 </body>
 </html>
