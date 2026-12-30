@@ -609,7 +609,46 @@ footer {
         </div>
 
     </section>
+<!-- GAME PAGE -->
 
+<section class="game-page" id="gamePage">
+
+    <button class="back-button" onclick="backToHome()">
+        ← На главную
+    </button>
+
+    <div class="game-header">
+        <h1 id="gameTitle">Название игры</h1>
+        <p>Покупайте и продавайте игровые товары на XasPay.</p>
+    </div>
+
+    <h2 class="section-title">Категории товаров</h2>
+
+    <div class="game-categories">
+
+        <div class="game-category">
+            <div class="symbol">💵</div>
+            <h3>Игровая валюта</h3>
+        </div>
+
+        <div class="game-category">
+            <div class="symbol">🎯</div>
+            <h3>Аккаунты</h3>
+        </div>
+
+        <div class="game-category">
+            <div class="symbol">🎮</div>
+            <h3>Игровые предметы</h3>
+        </div>
+
+        <div class="game-category">
+            <div class="symbol">💎</div>
+            <h3>Услуги</h3>
+        </div>
+
+    </div>
+
+</section>
 </main>
 
  <footer>
@@ -698,15 +737,65 @@ function showGames(query) {
     searchResults.classList.add("active");
 }
 
+function openGamePage(game) {
+
+    document.getElementById("gameTitle").textContent = game;
+
+    document.querySelector(".search-wrapper").style.display = "none";
+    document.querySelector(".hero").style.display = "none";
+
+    document.querySelectorAll(".container > .section-title").forEach(el => {
+        el.style.display = "none";
+    });
+
+    document.querySelector(".categories").style.display = "none";
+    document.querySelector(".games").style.display = "none";
+    document.querySelector(".offers").style.display = "none";
+
+    document.getElementById("gamePage").classList.add("active");
+
+    window.scrollTo(0, 0);
+}
+
 function selectGame(game) {
     gameSearch.value = game;
     searchResults.classList.remove("active");
-
-    alert("Вы выбрали игру: " + game);
+    openGamePage(game);
 }
 
 function searchGames() {
-    showGames(gameSearch.value);
+
+    const value = gameSearch.value.trim().toLowerCase();
+
+    const filtered = gamesList.filter(game =>
+        game.toLowerCase().includes(value)
+    );
+
+    if (filtered.length === 1) {
+        selectGame(filtered[0]);
+    } else {
+        showGames(gameSearch.value);
+    }
+}
+
+function backToHome() {
+
+    document.querySelector(".search-wrapper").style.display = "";
+    document.querySelector(".hero").style.display = "";
+
+    document.querySelectorAll(".container > .section-title").forEach(el => {
+        el.style.display = "";
+    });
+
+    document.querySelector(".categories").style.display = "";
+    document.querySelector(".games").style.display = "";
+    document.querySelector(".offers").style.display = "";
+
+    document.getElementById("gamePage").classList.remove("active");
+
+    gameSearch.value = "";
+
+    window.scrollTo(0, 0);
 }
 
 gameSearch.addEventListener("input", function() {
