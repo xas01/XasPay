@@ -552,7 +552,7 @@ footer {
  </footer>
     
 
-});
+
 <script>
 function openLogin() {
     closeModals();
@@ -571,6 +571,86 @@ function closeModals() {
 
 document.querySelector(".login").onclick = openLogin;
 document.querySelector(".register").onclick = openRegister;
+// GAME SEARCH
+
+const gamesList = [
+    "Black Russia",
+    "Grand Mobile",
+    "Arizona RP",
+    "Radmir RP",
+    "GTA 5 RP",
+    "Brawl Stars",
+    "Standoff 2",
+    "PUBG Mobile",
+    "Minecraft",
+    "Roblox",
+    "Другие игры"
+];
+
+const gameSearch = document.getElementById("gameSearch");
+const searchResults = document.getElementById("searchResults");
+
+function showGames(query) {
+    const value = query.trim().toLowerCase();
+
+    if (!value) {
+        searchResults.classList.remove("active");
+        return;
+    }
+
+    const filtered = gamesList.filter(game =>
+        game.toLowerCase().includes(value)
+    );
+
+    searchResults.innerHTML = "";
+
+    if (filtered.length === 0) {
+        searchResults.innerHTML =
+            '<div class="no-results">Игры не найдены</div>';
+    } else {
+        filtered.forEach(game => {
+            const item = document.createElement("div");
+            item.className = "search-result";
+
+            const title = document.createElement("strong");
+            title.textContent = game;
+
+            const description = document.createElement("small");
+            description.textContent = "Посмотреть товары и предложения";
+
+            item.appendChild(title);
+            item.appendChild(description);
+
+            item.onclick = () => selectGame(game);
+
+            searchResults.appendChild(item);
+        });
+    }
+
+    searchResults.classList.add("active");
+}
+
+function selectGame(game) {
+    gameSearch.value = game;
+    searchResults.classList.remove("active");
+
+    alert("Вы выбрали игру: " + game);
+}
+
+function searchGames() {
+    showGames(gameSearch.value);
+}
+
+gameSearch.addEventListener("input", function() {
+    showGames(this.value);
+});
+
+document.addEventListener("click", function(event) {
+    if (!event.target.closest(".search-wrapper")) {
+        searchResults.classList.remove("active");
+    }
+});
+    
 </script>
 </body>
 </html>
