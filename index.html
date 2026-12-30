@@ -100,7 +100,62 @@ button {
 .search-box input:focus {
     border-color: #a020f0;
 }
+/* SEARCH RESULTS */
 
+.search-wrapper {
+    position: relative;
+    margin-bottom: 35px;
+}
+
+.search-wrapper .search-box {
+    margin-bottom: 0;
+}
+
+.search-results {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    background: #211a2d;
+    border: 1px solid #6d2995;
+    border-radius: 10px;
+    overflow: hidden;
+    z-index: 100;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.search-results.active {
+    display: block;
+}
+
+.search-result {
+    padding: 14px 17px;
+    cursor: pointer;
+    border-bottom: 1px solid #392749;
+    transition: 0.2s;
+}
+
+.search-result:last-child {
+    border-bottom: none;
+}
+
+.search-result:hover {
+    background: #352044;
+}
+
+.search-result small {
+    display: block;
+    color: #a99db5;
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+.no-results {
+    padding: 17px;
+    color: #a99db5;
+    text-align: center;
+}
 .search-btn {
     background: #9225df;
     color: white;
@@ -395,10 +450,24 @@ footer {
 </div>
 <main class="container">
 
+    <div class="search-wrapper">
+
     <div class="search-box">
-        <input type="text" placeholder="Поиск игр и товаров...">
-        <button class="search-btn">Найти</button>
+        <input
+            type="text"
+            id="gameSearch"
+            placeholder="Введите название игры..."
+            autocomplete="off"
+        >
+        <button class="search-btn" onclick="searchGames()">Найти</button>
     </div>
+
+    <div class="search-results" id="searchResults"></div>
+
+    </div>
+        
+        
+    
 
     <section class="hero">
         <h1>Добро пожаловать на XasPay!</h1>
@@ -437,12 +506,12 @@ footer {
 
     <section class="games">
         <div class="game">Black Russia</div>
-        <div class="game">Grand Mobile</div>
+        <div class="game">Brawl Stars</div>
         <div class="game">Arizona RP</div>
         <div class="game">Radmir RP</div>
         <div class="game">GTA 5 RP</div>
-        <div class="game">MTA Province</div>
-        <div class="game">Majestic RP</div>
+        <div class="game">Standoff 2</div>
+        <div class="game">Pubg Mobile</div>
         <div class="game">Другие игры</div>
     </section>
 
@@ -482,7 +551,80 @@ footer {
     </div>
  </footer>
     
+const gamesList = [
+    "Black Russia",
+    "Grand Mobile",
+    "Arizona RP",
+    "Radmir RP",
+    "GTA 5 RP",
+    "MTA Province",
+    "Majestic RP",
+    "Другие игры"
+];
 
+const gameSearch = document.getElementById("gameSearch");
+const searchResults = document.getElementById("searchResults");
+
+function showGames(query) {
+    const value = query.trim().toLowerCase();
+
+    if (!value) {
+        searchResults.classList.remove("active");
+        return;
+    }
+
+    const filtered = gamesList.filter(game =>
+        game.toLowerCase().includes(value)
+    );
+
+    searchResults.innerHTML = "";
+
+    if (filtered.length === 0) {
+        searchResults.innerHTML =
+            '<div class="no-results">Игры не найдены</div>';
+    } else {
+        filtered.forEach(game => {
+            const item = document.createElement("div");
+            item.className = "search-result";
+
+            const title = document.createElement("strong");
+            title.textContent = game;
+
+            const description = document.createElement("small");
+            description.textContent = "Посмотреть товары и предложения";
+
+            item.appendChild(title);
+            item.appendChild(description);
+
+            item.onclick = () => selectGame(game);
+
+            searchResults.appendChild(item);
+        });
+    }
+
+    searchResults.classList.add("active");
+}
+
+function selectGame(game) {
+    gameSearch.value = game;
+    searchResults.classList.remove("active");
+
+    alert("Вы выбрали игру: " + game);
+}
+
+function searchGames() {
+    showGames(gameSearch.value);
+}
+
+gameSearch.addEventListener("input", function() {
+    showGames(this.value);
+});
+
+document.addEventListener("click", function(event) {
+    if (!event.target.closest(".search-wrapper")) {
+        searchResults.classList.remove("active");
+    }
+});
 <script>
 function openLogin() {
     closeModals();
