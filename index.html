@@ -359,7 +359,40 @@ footer {
         </div>
     </div>
 </header>
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="closeModals()">×</button>
+        <h2>Вход в XasPay</h2>
 
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Пароль">
+
+        <button class="modal-submit">Войти</button>
+
+        <div class="modal-switch" onclick="openRegister()">
+            Нет аккаунта? Зарегистрироваться
+        </div>
+    </div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="modal" id="registerModal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="closeModals()">×</button>
+        <h2>Регистрация</h2>
+
+        <input type="text" placeholder="Имя пользователя">
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Пароль">
+
+        <button class="modal-submit">Создать аккаунт</button>
+
+        <div class="modal-switch" onclick="openLogin()">
+            Уже есть аккаунт? Войти
+        </div>
+    </div>
+</div>
 <main class="container">
 
     <div class="search-box">
@@ -450,6 +483,24 @@ footer {
  </footer>
     
 
+<script>
+function openLogin() {
+    closeModals();
+    document.getElementById("loginModal").classList.add("active");
+}
 
+function openRegister() {
+    closeModals();
+    document.getElementById("registerModal").classList.add("active");
+}
+
+function closeModals() {
+    document.getElementById("loginModal").classList.remove("active");
+    document.getElementById("registerModal").classList.remove("active");
+}
+
+document.querySelector(".login").onclick = openLogin;
+document.querySelector(".register").onclick = openRegister;
+</script>
 </body>
 </html>
