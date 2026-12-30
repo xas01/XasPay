@@ -225,7 +225,77 @@ footer {
     color: #83788e;
     margin-top: 45px;
 }
+/* AUTHORIZATION */
 
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 400px;
+    background: #1d1728;
+    border: 1px solid #6d2995;
+    border-radius: 15px;
+    padding: 30px;
+    position: relative;
+}
+
+.modal-content h2 {
+    margin-bottom: 22px;
+    text-align: center;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 13px;
+    background: #100d18;
+    border: 1px solid #392749;
+    border-radius: 8px;
+    color: white;
+    outline: none;
+}
+
+.modal-content input:focus {
+    border-color: #a020f0;
+}
+
+.modal-submit {
+    width: 100%;
+    padding: 14px;
+    background: #9225df;
+    color: white;
+    margin-top: 5px;
+}
+
+.close-modal {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    color: #aaa;
+    font-size: 25px;
+}
+
+.modal-switch {
+    text-align: center;
+    margin-top: 18px;
+    color: #b65bff;
+    cursor: pointer;
+    font-size: 14px;
+}
 @media (max-width: 700px) {
     header {
         padding: 15px 4%;
