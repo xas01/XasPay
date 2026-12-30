@@ -351,6 +351,74 @@ footer {
     cursor: pointer;
     font-size: 14px;
 }
+    /* GAME PAGE */
+
+.game-page {
+    display: none;
+    margin-top: 20px;
+}
+
+.game-page.active {
+    display: block;
+}
+
+.back-button {
+    background: #211a2d;
+    border: 1px solid #392749;
+    color: white;
+    padding: 11px 18px;
+    margin-bottom: 25px;
+}
+
+.game-header {
+    background: linear-gradient(120deg, #28123d, #171023);
+    border: 1px solid #46245f;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+.game-header h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.game-header p {
+    color: #c2b8cc;
+}
+
+.game-categories {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.game-category {
+    background: #1d1728;
+    border: 1px solid #332440;
+    border-radius: 12px;
+    padding: 25px 15px;
+    color: white;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.game-category:hover {
+    border-color: #a020f0;
+    transform: translateY(-3px);
+}
+
+.game-category .symbol {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+@media (max-width: 700px) {
+    .game-categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
 @media (max-width: 700px) {
     header {
         padding: 15px 4%;
