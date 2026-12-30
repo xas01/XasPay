@@ -824,74 +824,89 @@ document.addEventListener("click", function(event) {
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL = "https://wtvsbkrjislclnvqoufy.supabase.co";
-const SUPABASE_KEY = "sb_publishable_h5pfQya4dKdpIb1G4_dpuA__sq0_sbJ";
+try {
+    const SUPABASE_URL = "https://wtvsbkrjislclnvqoufy.supabase.co";
+    const SUPABASE_KEY = "ТУТ_ТВІЙ_PUBLISHABLE_KEY";
 
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
+    if (!window.supabase) {
+        throw new Error("Не удалось загрузить Supabase.");
+    }
 
-console.log("XasPay: Supabase connected!");
-console.log("Register form:", document.getElementById("registerForm"));
-console.log("Login form:", document.getElementById("loginForm"));
-console.log("Supabase:", window.supabase);
-// XASPAY REGISTRATION
-document.getElementById("registerForm").addEventListener("submit", async function(event) {
-    event.preventDefault();
+    const supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
 
-    const username = document.getElementById("registerUsername").value.trim();
-    const email = document.getElementById("registerEmail").value.trim();
-    const password = document.getElementById("registerPassword").value;
-    const message = document.getElementById("registerMessage");
+    console.log("Supabase initialized");
 
-    message.textContent = "Создание аккаунта...";
+    const registerForm = document.getElementById("registerForm");
+    const loginForm = document.getElementById("loginForm");
 
-    const { data, error } = await supabaseClient.auth.signUp({
-        email: email,
-        password: password,
-        options: {
-            data: {
-                username: username
-            }
+    if (!registerForm || !loginForm) {
+        throw new Error("Не найдены формы входа или регистрации.");
+    }
+
+    registerForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const message = document.getElementById("registerMessage");
+        message.textContent = "Создание аккаунта...";
+
+        try {
+            const username = document.getElementById("registerUsername").value.trim();
+            const email = document.getElementById("registerEmail").value.trim();
+            const password = document.getElementById("registerPassword").value;
+
+            const { data, error } = await supabaseClient.auth.signUp({
+                email,
+                password,
+                options: {
+                    data: { username }
+                }
+            });
+
+            if (error) throw error;
+
+            message.textContent = data.session
+                ? "Аккаунт создан! Вы вошли."
+                : "Аккаунт создан! Проверьте почту для подтверждения.";
+
+        } catch (error) {
+            message.textContent = "Ошибка: " + error.message;
         }
     });
 
-    if (error) {
-        message.textContent = error.message;
-        return;
-    }
+    loginForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
 
-    message.textContent = data.session
-        ? "Аккаунт создан! Вы вошли."
-        : "Аккаунт создан! Проверьте почту для подтверждения.";
-});
+        const message = document.getElementById("loginMessage");
+        message.textContent = "Выполняется вход...";
 
+        try {
+            const email = document.getElementById("loginEmail").value.trim();
+            const password = document.getElementById("loginPassword").value;
 
-// XASPAY LOGIN
-document.getElementById("loginForm").addEventListener("submit", async function(event) {
-    event.preventDefault();
+            const { error } = await supabaseClient.auth.signInWithPassword({
+                email,
+                password
+            });
 
-    const email = document.getElementById("loginEmail").value.trim();
-    const password = document.getElementById("loginPassword").value;
-    const message = document.getElementById("loginMessage");
+            if (error) throw error;
 
-    message.textContent = "Выполняется вход...";
+            message.textContent = "Вы успешно вошли в XasPay!";
 
-    const { error } = await supabaseClient.auth.signInWithPassword({
-        email: email,
-        password: password
+        } catch (error) {
+            message.textContent = "Ошибка: " + error.message;
+        }
     });
 
-    if (error) {
-        message.textContent = error.message;
-        return;
-    }
-
-    message.textContent = "Вы успешно вошли в XasPay!";
-});
-    
+} catch (error) {
+    alert("Ошибка XasPay: " + error.message);
+    console.error(error);
+}
 </script>
+    
+
     
 </body>
 </html>
