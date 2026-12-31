@@ -895,6 +895,89 @@ try {
     if (!registerForm || !loginForm) {
         throw new Error("Не найдены формы входа или регистрации.");
     }
+    
+// USER AUTHENTICATION PANEL
+
+const guestButtons = document.getElementById("guestButtons");
+const userPanel = document.getElementById("userPanel");
+const headerUsername = document.getElementById("headerUsername");
+const userDropdown = document.getElementById("userDropdown");
+
+function updateAuthUI(session) {
+    if (session && session.user) {
+        const user = session.user;
+
+        const username =
+            user.user_metadata?.username ||
+            user.email?.split("@")[0] ||
+            "Пользователь";
+
+        guestButtons.style.display = "none";
+        userPanel.style.display = "flex";
+        headerUsername.textContent = username;
+    } else {
+        guestButtons.style.display = "flex";
+        userPanel.style.display = "none";
+        userDropdown.style.display = "none";
+        headerUsername.textContent = "";
+    }
+}
+
+// Автоматическое обновление после входа или выхода
+supabaseClient.auth.onAuthStateChange((event, session) => {
+    updateAuthUI(session);
+});
+
+// Проверка авторизации при загрузке сайта
+supabaseClient.auth.getSession().then(({ data, error }) => {
+    if (error) {
+        console.error("Ошибка проверки сессии:", error);
+        return;
+    }
+
+    updateAuthUI(data.session);
+});
+
+// Открытие и закрытие меню
+window.toggleUserMenu = function() {
+    userDropdown.style.display =
+        userDropdown.style.display === "block" ? "none" : "block";
+};
+
+// Разделы профиля (пока заглушки)
+window.openProfile = function() {
+    alert("Раздел «Мой профиль» скоро будет доступен.");
+};
+
+window.openBalance = function() {
+    alert("Раздел «Мой счёт» скоро будет доступен.");
+};
+
+window.openPurchases = function() {
+    alert("Раздел «Мои покупки» скоро будет доступен.");
+};
+
+window.openSales = function() {
+    alert("Раздел «Мои продажи» скоро будет доступен.");
+};
+
+window.openSettings = function() {
+    alert("Раздел «Настройки» скоро будет доступен.");
+};
+
+// Выход из аккаунта
+window.logoutUser = async function() {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        alert("Не удалось выйти из аккаунта.");
+        console.error(error);
+        return;
+    }
+
+    userDropdown.style.display = "none";
+};
+    
 
     
 registerForm.addEventListener("submit", async function(event) {
