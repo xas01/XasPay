@@ -505,27 +505,24 @@ footer {
     </div>
 </div>
 
+
 <!-- REGISTER MODAL -->
 <div class="modal" id="registerModal">
     <div class="modal-content">
         <button class="close-modal" onclick="closeModals()">×</button>
+
         <h2>Регистрация</h2>
 
         <form id="registerForm">
             <input id="registerUsername" type="text" placeholder="Имя пользователя" required>
+
             <input id="registerEmail" type="email" placeholder="Email" required>
+
             <input id="registerPassword" type="password" placeholder="Пароль (минимум 6 символов)" minlength="6" required>
 
             <button type="submit" class="modal-submit">Создать аккаунт</button>
         </form>
 
-        <div class="modal-switch" onclick="openLogin()">
-            Уже есть аккаунт? Войти
-        </div>
-    </div>
-</div>
-    
-    
         <p id="registerMessage"></p>
 
         <div class="modal-switch" onclick="openLogin()">
@@ -533,8 +530,10 @@ footer {
         </div>
     </div>
 </div>
-    
+
 <main class="container">
+    
+
 
     <div class="search-wrapper">
 
