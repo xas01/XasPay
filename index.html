@@ -474,6 +474,94 @@ footer {
     text-overflow: ellipsis;
     white-space: nowrap;
     }
+    
+/* USER PANEL */
+.user-panel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+}
+
+.avatar-button,
+.menu-button {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: #6B21A8;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-username {
+    color: #E9B8FF;
+    font-size: 14px;
+    font-weight: 600;
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.user-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 280px;
+    max-width: calc(100vw - 24px);
+    background: #FFFFFF;
+    color: #21152D;
+    border: 1px solid #E5D8F2;
+    border-radius: 12px;
+    padding: 0;
+    overflow: hidden;
+    z-index: 9999;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+.user-dropdown button {
+    display: block;
+    width: 100%;
+    padding: 15px 20px;
+    border: none;
+    border-bottom: 1px solid #EEE8F4;
+    border-radius: 0;
+    background: #FFFFFF;
+    color: #21152D;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.user-dropdown button:hover {
+    background: #F5EDFC;
+    color: #7E22CE;
+}
+
+.user-dropdown .dropdown-profile {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dropdown-profile strong {
+    font-size: 18px;
+    color: #21152D;
+}
+
+.dropdown-profile span {
+    color: #7E22CE;
+    font-size: 15px;
+}
+    
 </style>
 </head>
 
