@@ -525,6 +525,15 @@ footer {
 
         <p id="registerMessage"></p>
 
+<button
+    type="button"
+    id="registerOkButton"
+    onclick="closeModals()"
+    style="display:none; background:#9333EA; color:white; border:none; padding:10px 35px; border-radius:10px; font-weight:bold; cursor:pointer; margin-top:10px;"
+>
+    OK
+</button>
+
         <div class="modal-switch" onclick="openLogin()">
             Уже есть аккаунт? Войти
         </div>
@@ -876,13 +885,16 @@ registerForm.addEventListener("submit", async function(event) {
 
         if (error) throw error;
 
-        if (data.session) {
-            alert("Аккаунт создан! Вы вошли в XasPay.");
-            closeModals();
-        } else {
-            alert("Если регистрация прошла успешно, проверьте почту для подтверждения аккаунта.");
-            closeModals();
-        }
+        const okButton = document.getElementById("registerOkButton");
+
+if (data.session) {
+    message.textContent = "Аккаунт создан! Вы вошли в XasPay.";
+} else {
+    message.textContent = "Регистрация отправлена! Проверьте почту для подтверждения аккаунта.";
+}
+
+message.style.color = "#C084FC";
+okButton.style.display = "inline-block";
 
     } catch (error) {
         message.textContent = "Ошибка: " + error.message;
