@@ -896,9 +896,24 @@ if (data.session) {
 message.style.color = "#C084FC";
 okButton.style.display = "inline-block";
 
-    } catch (error) {
-        message.textContent = "Ошибка: " + error.message;
+  
+} catch (error) {
+    const okButton = document.getElementById("registerOkButton");
+
+    if (error.message.includes("email rate limit exceeded")) {
+        message.textContent = "Слишком много попыток регистрации. Попробуйте позже.";
+    } else if (error.message.includes("Invalid email")) {
+        message.textContent = "Введите правильный адрес электронной почты.";
+    } else if (error.message.includes("Password")) {
+        message.textContent = "Пароль не соответствует требованиям.";
+    } else {
+        message.textContent = "Не удалось создать аккаунт. Попробуйте ещё раз.";
     }
+
+    message.style.color = "#F87171";
+    okButton.style.display = "none";
+    }
+    
 });
     
 
