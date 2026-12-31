@@ -853,35 +853,42 @@ try {
         throw new Error("Не найдены формы входа или регистрации.");
     }
 
-    registerForm.addEventListener("submit", async function(event) {
-        event.preventDefault();
+    
+registerForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-        const message = document.getElementById("registerMessage");
-        message.textContent = "Создание аккаунта...";
+    const message = document.getElementById("registerMessage");
+    message.textContent = "Создание аккаунта...";
 
-        try {
-            const username = document.getElementById("registerUsername").value.trim();
-            const email = document.getElementById("registerEmail").value.trim();
-            const password = document.getElementById("registerPassword").value;
+    try {
+        const username = document.getElementById("registerUsername").value.trim();
+        const email = document.getElementById("registerEmail").value.trim();
+        const password = document.getElementById("registerPassword").value;
 
-            const { data, error } = await supabaseClient.auth.signUp({
-                email,
-                password,
-                options: {
-                    data: { username }
-                }
-            });
+        const { data, error } = await supabaseClient.auth.signUp({
+            email,
+            password,
+            options: {
+                data: { username },
+                emailRedirectTo: "https://xas01.github.io/XasPay/"
+            }
+        });
 
-            if (error) throw error;
+        if (error) throw error;
 
-            message.textContent = data.session
-                ? "Аккаунт создан! Вы вошли."
-                : "Аккаунт создан! Проверьте почту для подтверждения.";
-
-        } catch (error) {
-            message.textContent = "Ошибка: " + error.message;
+        if (data.session) {
+            alert("Аккаунт создан! Вы вошли в XasPay.");
+            closeModals();
+        } else {
+            alert("Если регистрация прошла успешно, проверьте почту для подтверждения аккаунта.");
+            closeModals();
         }
-    });
+
+    } catch (error) {
+        message.textContent = "Ошибка: " + error.message;
+    }
+});
+    
 
     loginForm.addEventListener("submit", async function(event) {
         event.preventDefault();
