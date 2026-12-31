@@ -483,6 +483,7 @@ footer {
     </div>
 </header>
 
+
 <!-- LOGIN MODAL -->
 <div class="modal" id="loginModal">
     <div class="modal-content">
@@ -510,15 +511,17 @@ footer {
         <button class="close-modal" onclick="closeModals()">×</button>
         <h2>Регистрация</h2>
 
-        <button type="button" onclick="alert('TEST XASPAY')">ПРОВЕРКА</button>
         <form id="registerForm">
             <input id="registerUsername" type="text" placeholder="Имя пользователя" required>
             <input id="registerEmail" type="email" placeholder="Email" required>
             <input id="registerPassword" type="password" placeholder="Пароль (минимум 6 символов)" minlength="6" required>
 
-            <button type="button" class="modal-submit" onclick="alert('Кнопка XasPay работает!')">Создать аккаунт</button>
+            <button type="submit" class="modal-submit">Создать аккаунт</button>
         </form>
-
+    </div>
+</div>
+    
+    
         <p id="registerMessage"></p>
 
         <div class="modal-switch" onclick="openLogin()">
