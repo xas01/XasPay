@@ -465,6 +465,15 @@ footer {
         padding: 0 15px;
     }
 }
+    .header-username {
+    color: #E9B8FF;
+    font-size: 14px;
+    font-weight: 600;
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    }
 </style>
 </head>
 
@@ -483,13 +492,17 @@ footer {
 </div>
 
 <div class="user-panel" id="userPanel" style="display:none;">
-    <button class="avatar-button" onclick="openProfile()">
-        👤
-    </button>
+    
+<button class="avatar-button" onclick="openProfile()">
+    👤
+</button>
 
-    <button class="menu-button" onclick="toggleUserMenu()">
-        ☰
-    </button>
+<span id="headerUsername" class="header-username"></span>
+
+<button class="menu-button" onclick="toggleUserMenu()">
+    ☰
+</button>
+    
 
     <div class="user-dropdown" id="userDropdown">
         <button onclick="openProfile()">Мой профиль</button>
