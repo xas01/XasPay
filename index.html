@@ -476,10 +476,31 @@ footer {
             <span class="xas">Xas</span><span class="pay">Pay</span>
         </div>
 
-        <div class="header-buttons">
-            <button class="login">Войти</button>
-            <button class="register">Регистрация</button>
-        </div>
+        
+<div class="header-buttons" id="guestButtons">
+    <button class="login">Войти</button>
+    <button class="register">Регистрация</button>
+</div>
+
+<div class="user-panel" id="userPanel" style="display:none;">
+    <button class="avatar-button" onclick="openProfile()">
+        👤
+    </button>
+
+    <button class="menu-button" onclick="toggleUserMenu()">
+        ☰
+    </button>
+
+    <div class="user-dropdown" id="userDropdown">
+        <button onclick="openProfile()">Мой профиль</button>
+        <button onclick="openBalance()">Мой счёт</button>
+        <button onclick="openPurchases()">Мои покупки</button>
+        <button onclick="openSales()">Мои продажи</button>
+        <button onclick="openSettings()">Настройки</button>
+        <button onclick="logoutUser()">Выйти</button>
+    </div>
+</div>
+        
     </div>
 </header>
 
