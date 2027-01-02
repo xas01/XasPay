@@ -1099,6 +1099,53 @@ body.profile-open {
 
 <!-- FULL PROFILE PAGE -->
 <div id="profilePage" class="profile-page">
+    
+<!-- EDIT PROFILE MODAL -->
+<div class="modal" id="editProfileModal">
+    <div class="modal-content">
+
+        <button class="close-modal" onclick="closeEditProfile()">×</button>
+
+        <h2>Редактирование профиля</h2>
+
+        <div class="edit-avatar-section">
+            <div class="profile-avatar" id="editAvatarPreview">X</div>
+
+            <label for="avatarUpload" class="avatar-upload-button">
+                Загрузить аватарку
+            </label>
+
+            <input
+                type="file"
+                id="avatarUpload"
+                accept="image/png,image/jpeg,image/webp"
+                hidden
+            >
+        </div>
+
+        <div class="edit-profile-field">
+            <label for="profileDescription">О себе</label>
+            <textarea
+                id="profileDescription"
+                maxlength="300"
+                placeholder="Расскажите немного о себе..."
+                rows="4"
+            ></textarea>
+        </div>
+
+        <p id="editProfileMessage"></p>
+
+        <button class="profile-edit-button" onclick="saveProfileChanges()">
+            Сохранить
+        </button>
+
+        <button class="profile-cancel-button" onclick="closeEditProfile()">
+            Отмена
+        </button>
+
+    </div>
+</div>
+    
 
     <div class="profile-page-header">
         <h2><span style="color:#FFFFFF;">Xas</span><span style="color:#A020F0;">Pay</span></h2>
