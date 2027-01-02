@@ -797,17 +797,43 @@ footer {
 
         <h2>Мой профиль</h2>
 
-        <div class="profile-info">
-            <p><strong>Имя пользователя:</strong></p>
-            <p id="profileUsername">Загрузка...</p>
+        <div class="profile-header">
+            <div class="profile-avatar" id="profileAvatar">
+                X
+            </div>
 
-            <p><strong>Email:</strong></p>
-            <p id="profileEmail">Загрузка...</p>
+            <div class="profile-user-main">
+                <h3 id="profileUsername">Загрузка...</h3>
 
-            <p><strong>Дата регистрации:</strong></p>
-            <p id="profileCreatedAt">Загрузка...</p>
+                <div class="profile-status">
+                    <span class="online-dot"></span>
+                    <span id="profileStatus">Онлайн</span>
+                </div>
+
+                <p id="profileActivity">Активность: сейчас</p>
+            </div>
         </div>
+
+        <div class="profile-info">
+
+            <div class="profile-field">
+                <strong>Email</strong>
+                <p id="profileEmail">Загрузка...</p>
+            </div>
+
+            <div class="profile-field">
+                <strong>Дата регистрации</strong>
+                <p id="profileCreatedAt">Загрузка...</p>
+            </div>
+
+        </div>
+
+        <button class="profile-edit-button" onclick="alert('Редактирование профиля скоро будет доступно.')">
+            Редактировать профиль
+        </button>
+
     </div>
+</div>
 </div>
 
 <!-- REGISTER MODAL -->
