@@ -1294,9 +1294,11 @@ try {
 
 const guestButtons = document.getElementById("guestButtons");
 const userPanel = document.getElementById("userPanel");
-    const dropdownUsername = document.getElementById("dropdownUsername");
+const dropdownUsername = document.getElementById("dropdownUsername");
 const headerUsername = document.getElementById("headerUsername");
 const userDropdown = document.getElementById("userDropdown");
+
+let activityTimer = null;
 
 function updateAuthUI(session) {
     if (session && session.user) {
@@ -1311,21 +1313,130 @@ function updateAuthUI(session) {
         userPanel.style.display = "flex";
         headerUsername.textContent = username;
         dropdownUsername.textContent = username;
+
     } else {
         guestButtons.style.display = "flex";
         userPanel.style.display = "none";
         userDropdown.style.display = "none";
         headerUsername.textContent = "";
         dropdownUsername.textContent = "";
+
+        stopActivityUpdates();
     }
 }
 
-// Автоматическое обновление после входа или выхода
+// ACTIVITY SYSTEM
+
+async function updateActivity() {
+    const { data: sessionData } =
+        await supabaseClient.auth.getSession();
+
+    const user = sessionData.session?.user;
+
+    if (!user) return;
+
+    const { error } = await supabaseClient
+        .from("user_activity")
+        .upsert({
+            user_id: user.id,
+            last_seen: new Date().toISOString()
+        }, {
+            onConflict: "user_id"
+        });
+
+    if (error) {
+        console.error("Ошибка обновления активности:", error);
+    }
+}
+
+function startActivityUpdates() {
+    stopActivityUpdates();
+
+    updateActivity();
+
+    activityTimer = setInterval(() => {
+        updateActivity();
+    }, 30000);
+}
+
+function stopActivityUpdates() {
+    if (activityTimer) {
+        clearInterval(activityTimer);
+        activityTimer = null;
+    }
+}
+
+// LAST ACTIVITY DISPLAY
+
+function formatActivityTime(date) {
+    const seconds = Math.floor(
+        (Date.now() - new Date(date).getTime()) / 1000
+    );
+
+    if (seconds < 60) return "только что";
+
+    const minutes = Math.floor(seconds / 60);
+
+    if (minutes < 60) {
+        return minutes + " мин. назад";
+    }
+
+    const hours = Math.floor(minutes / 60);
+
+    if (hours < 24) {
+        return hours + " ч. назад";
+    }
+
+    const days = Math.floor(hours / 24);
+
+    return days + " дн. назад";
+}
+
+async function loadProfileActivity(userId) {
+    const { data, error } = await supabaseClient
+        .from("user_activity")
+        .select("last_seen")
+        .eq("user_id", userId)
+        .maybeSingle();
+
+    const status = document.getElementById("profileStatus");
+    const activity = document.getElementById("profileActivity");
+    const dot = document.querySelector("#profileModal .online-dot");
+
+    if (error || !data) {
+        status.textContent = "Не в сети";
+        activity.textContent = "Активность: неизвестна";
+        dot.style.display = "none";
+        return;
+    }
+
+    const seconds =
+        (Date.now() - new Date(data.last_seen).getTime()) / 1000;
+
+    if (seconds <= 60) {
+        status.textContent = "Онлайн";
+        activity.textContent = "Активность: сейчас";
+        dot.style.display = "inline-block";
+    } else {
+        status.textContent = "Не в сети";
+        activity.textContent =
+            "Активность: " + formatActivityTime(data.last_seen);
+        dot.style.display = "none";
+    }
+}
+
+// AUTHENTICATION EVENTS
+
 supabaseClient.auth.onAuthStateChange((event, session) => {
     updateAuthUI(session);
+
+    if (session && session.user) {
+        startActivityUpdates();
+    }
 });
 
-// Проверка авторизации при загрузке сайта
+// CHECK SESSION ON PAGE LOAD
+
 supabaseClient.auth.getSession().then(({ data, error }) => {
     if (error) {
         console.error("Ошибка проверки сессии:", error);
@@ -1333,15 +1444,21 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
     }
 
     updateAuthUI(data.session);
+
+    if (data.session) {
+        startActivityUpdates();
+    }
 });
 
-// Открытие и закрытие меню
+// USER MENU
+
 window.toggleUserMenu = function() {
     userDropdown.style.display =
         userDropdown.style.display === "block" ? "none" : "block";
 };
 
-// Разделы профиля (пока заглушки)
+// PROFILE
+
 window.openProfile = async function() {
     const { data, error } = await supabaseClient.auth.getUser();
 
@@ -1365,10 +1482,17 @@ window.openProfile = async function() {
     document.getElementById("profileCreatedAt").textContent =
         new Date(user.created_at).toLocaleDateString("ru-RU");
 
+    document.getElementById("profileAvatar").textContent =
+        username.charAt(0).toUpperCase();
+
     document.getElementById("profileModal").classList.add("active");
 
     userDropdown.style.display = "none";
+
+    await loadProfileActivity(user.id);
 };
+
+// OTHER SECTIONS
 
 window.openBalance = function() {
     alert("Раздел «Мой счёт» скоро будет доступен.");
