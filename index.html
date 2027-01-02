@@ -731,7 +731,25 @@ footer {
         </div>
     </div>
 </div>
+<!-- PROFILE MODAL -->
+<div class="modal" id="profileModal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="closeModals()">×</button>
 
+        <h2>Мой профиль</h2>
+
+        <div class="profile-info">
+            <p><strong>Имя пользователя:</strong></p>
+            <p id="profileUsername">Загрузка...</p>
+
+            <p><strong>Email:</strong></p>
+            <p id="profileEmail">Загрузка...</p>
+
+            <p><strong>Дата регистрации:</strong></p>
+            <p id="profileCreatedAt">Загрузка...</p>
+        </div>
+    </div>
+</div>
 
 <!-- REGISTER MODAL -->
 <div class="modal" id="registerModal">
@@ -1141,8 +1159,32 @@ window.toggleUserMenu = function() {
 };
 
 // Разделы профиля (пока заглушки)
-window.openProfile = function() {
-    alert("Раздел «Мой профиль» скоро будет доступен.");
+window.openProfile = async function() {
+    const { data, error } = await supabaseClient.auth.getUser();
+
+    if (error || !data.user) {
+        alert("Не удалось загрузить профиль. Войдите в аккаунт.");
+        return;
+    }
+
+    const user = data.user;
+
+    const username =
+        user.user_metadata?.username ||
+        user.email?.split("@")[0] ||
+        "Пользователь";
+
+    document.getElementById("profileUsername").textContent = username;
+
+    document.getElementById("profileEmail").textContent =
+        user.email || "Не указан";
+
+    document.getElementById("profileCreatedAt").textContent =
+        new Date(user.created_at).toLocaleDateString("ru-RU");
+
+    document.getElementById("profileModal").classList.add("active");
+
+    userDropdown.style.display = "none";
 };
 
 window.openBalance = function() {
