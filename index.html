@@ -1093,6 +1093,7 @@ try {
 
 const guestButtons = document.getElementById("guestButtons");
 const userPanel = document.getElementById("userPanel");
+    const dropdownUsername = document.getElementById("dropdownUsername");
 const headerUsername = document.getElementById("headerUsername");
 const userDropdown = document.getElementById("userDropdown");
 
@@ -1108,11 +1109,13 @@ function updateAuthUI(session) {
         guestButtons.style.display = "none";
         userPanel.style.display = "flex";
         headerUsername.textContent = username;
+        dropdownUsername.textContent = username;
     } else {
         guestButtons.style.display = "flex";
         userPanel.style.display = "none";
         userDropdown.style.display = "none";
         headerUsername.textContent = "";
+        dropdownUsername.textContent = "";
     }
 }
 
