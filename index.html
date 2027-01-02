@@ -1324,7 +1324,7 @@ function openRegister() {
 function closeModals() {
     document.getElementById("loginModal").classList.remove("active");
     document.getElementById("registerModal").classList.remove("active");
-    document.getElementById("profileModal").classList.remove("active");
+    document.getElementById("profilePage").classList.remove("active");
 }
 
 document.querySelector(".login").onclick = openLogin;
@@ -1671,23 +1671,24 @@ window.openProfile = async function() {
         user.email?.split("@")[0] ||
         "Пользователь";
 
-    document.getElementById("profileUsername").textContent = username;
-
-    document.getElementById("profileEmail").textContent =
-        user.email || "Не указан";
+    document.getElementById("profileUsername").textContent =
+        username;
 
     document.getElementById("profileCreatedAt").textContent =
+        "На XasPay с " +
         new Date(user.created_at).toLocaleDateString("ru-RU");
 
     document.getElementById("profileAvatar").textContent =
         username.charAt(0).toUpperCase();
 
-    document.getElementById("profileModal").classList.add("active");
+    document.getElementById("profilePage").classList.add("active");
 
     userDropdown.style.display = "none";
 
     await loadProfileActivity(user.id);
 };
+    
+
 
 // OTHER SECTIONS
 
