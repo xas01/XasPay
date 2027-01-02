@@ -1020,6 +1020,87 @@ body.profile-open {
 #profilePage .profile-edit-button:active {
     transform: scale(0.98);
 }
+
+/* EDIT PROFILE WINDOW */
+
+#editProfileModal .modal-content {
+    width: 90%;
+    max-width: 440px;
+    background: #1D1526;
+    border: 1.5px solid #9333EA;
+    border-radius: 20px;
+    padding: 25px 20px;
+    color: #FFFFFF;
+}
+
+#editProfileModal h2 {
+    text-align: center;
+    font-size: 22px;
+    margin: 10px 0 25px;
+}
+
+.edit-avatar-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+#editAvatarPreview {
+    width: 90px;
+    height: 90px;
+    min-width: 90px;
+    font-size: 35px;
+}
+
+.avatar-upload-button {
+    padding: 11px 18px;
+    border-radius: 10px;
+    background: #7926C8;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.edit-profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.edit-profile-field label {
+    color: #C084FC;
+    font-weight: 700;
+}
+
+#profileDescription {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid #59366F;
+    border-radius: 10px;
+    background: #281B35;
+    color: white;
+    font: inherit;
+    resize: vertical;
+}
+
+#editProfileMessage {
+    color: #C084FC;
+    font-size: 13px;
+}
+
+#editProfileModal .profile-cancel-button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 13px;
+    border: 1px solid #59366F;
+    border-radius: 10px;
+    background: #281B35;
+    color: white;
+    font-weight: 600;
+}
     
 </style>
 </head>
@@ -1796,6 +1877,62 @@ document.body.classList.add("profile-open");
 };
     
 
+// EDIT PROFILE
+
+window.openEditProfile = async function() {
+    const { data, error } = await supabaseClient.auth.getUser();
+
+    if (error || !data.user) {
+        alert("Не удалось загрузить профиль.");
+        return;
+    }
+
+    const username =
+        data.user.user_metadata?.username ||
+        data.user.email?.split("@")[0] ||
+        "Пользователь";
+
+    document.getElementById("editAvatarPreview").textContent =
+        username.charAt(0).toUpperCase();
+
+    document.getElementById("profileDescription").value =
+        data.user.user_metadata?.description || "";
+
+    document.getElementById("editProfileMessage").textContent = "";
+
+    document.getElementById("editProfileModal").classList.add("active");
+};
+
+window.closeEditProfile = function() {
+    document.getElementById("editProfileModal").classList.remove("active");
+};
+
+// AVATAR PREVIEW
+
+document.getElementById("avatarUpload").addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Выберите изображение.");
+        this.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+        const preview = document.getElementById("editAvatarPreview");
+        preview.style.backgroundImage = "url('" + event.target.result + "')";
+        preview.style.backgroundSize = "cover";
+        preview.style.backgroundPosition = "center";
+        preview.textContent = "";
+    };
+
+    reader.readAsDataURL(file);
+});
+    
 
 // OTHER SECTIONS
 
