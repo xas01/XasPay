@@ -887,20 +887,29 @@ footer {
         </div>
     </div>
 </div>
-<!-- PROFILE MODAL -->
-<div class="modal" id="profileModal">
-    <div class="modal-content">
-        <button class="close-modal" onclick="closeModals()">×</button>
 
-        <h2>Мой профиль</h2>
+<!-- FULL PROFILE PAGE -->
+<div id="profilePage" class="profile-page">
 
-        <div class="profile-header">
+    <div class="profile-page-header">
+        <h2>XasPay</h2>
+
+        <button onclick="closeModals()" class="profile-back-button">
+            ✕
+        </button>
+    </div>
+
+    <div class="profile-page-content">
+
+        <!-- USER INFORMATION -->
+        <div class="profile-main-card">
+
             <div class="profile-avatar" id="profileAvatar">
                 X
             </div>
 
             <div class="profile-user-main">
-                <h3 id="profileUsername">Загрузка...</h3>
+                <h2 id="profileUsername">Загрузка...</h2>
 
                 <div class="profile-status">
                     <span class="online-dot"></span>
@@ -908,29 +917,60 @@ footer {
                 </div>
 
                 <p id="profileActivity">Активность: сейчас</p>
-            </div>
-        </div>
 
-        <div class="profile-info">
-
-            <div class="profile-field">
-                <strong>Email</strong>
-                <p id="profileEmail">Загрузка...</p>
-            </div>
-
-            <div class="profile-field">
-                <strong>Дата регистрации</strong>
-                <p id="profileCreatedAt">Загрузка...</p>
+                <p id="profileCreatedAt">
+                    На XasPay с ...
+                </p>
             </div>
 
         </div>
 
-        <button class="profile-edit-button" onclick="alert('Редактирование профиля скоро будет доступно.')">
-            Редактировать профиль
-        </button>
+        <!-- STATISTICS -->
+        <div class="profile-statistics">
+
+            <div class="profile-stat-card">
+                <strong>0</strong>
+                <span>Продаж</span>
+            </div>
+
+            <div class="profile-stat-card">
+                <strong>0</strong>
+                <span>Отзывов</span>
+            </div>
+
+            <div class="profile-stat-card">
+                <strong>0</strong>
+                <span>Объявлений</span>
+            </div>
+
+        </div>
+
+        <!-- SELLER LISTINGS -->
+        <div class="profile-section">
+
+            <h2>Объявления продавца</h2>
+
+            <div id="profileListings" class="profile-listings">
+                <p>У пользователя пока нет активных объявлений.</p>
+            </div>
+
+        </div>
+
+        <!-- REVIEWS -->
+        <div class="profile-section">
+
+            <h2>Отзывы покупателей</h2>
+
+            <div class="profile-reviews">
+                <p>Отзывов пока нет.</p>
+            </div>
+
+        </div>
 
     </div>
+
 </div>
+    
 </div>
 
 <!-- REGISTER MODAL -->
