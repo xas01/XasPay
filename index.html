@@ -812,6 +812,163 @@ footer {
 #profileModal .profile-edit-button:hover {
     background: #7E22CE;
 }
+    
+/* XASPAY FULL PROFILE PAGE */
+
+.profile-page {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    background: #171020;
+    color: #FFFFFF;
+}
+
+.profile-page.active {
+    display: block;
+}
+
+.profile-page-header {
+    min-height: 65px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0D0912;
+    border-bottom: 1px solid #392447;
+}
+
+.profile-page-header h2 {
+    margin: 0;
+    font-size: 25px;
+    color: #C084FC;
+}
+
+.profile-back-button {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #9333EA;
+    border-radius: 12px;
+    background: #281B35;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.profile-page-content {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 22px 16px 45px;
+    box-sizing: border-box;
+}
+
+.profile-main-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px;
+    background: #281B35;
+    border: 1px solid #432653;
+    border-radius: 18px;
+}
+
+.profile-main-card .profile-avatar {
+    flex-shrink: 0;
+}
+
+.profile-user-main {
+    min-width: 0;
+}
+
+.profile-user-main h2 {
+    margin: 0 0 9px;
+    font-size: 23px;
+    overflow-wrap: anywhere;
+}
+
+.profile-user-main #profileActivity,
+.profile-user-main #profileCreatedAt {
+    color: #B9A8C9;
+    font-size: 13px;
+    margin: 7px 0 0;
+}
+
+.profile-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 20px 0 30px;
+}
+
+.profile-stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 18px 5px;
+    background: #281B35;
+    border: 1px solid #432653;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.profile-stat-card strong {
+    color: #C084FC;
+    font-size: 25px;
+}
+
+.profile-stat-card span {
+    color: #D8C8E5;
+    font-size: 12px;
+}
+
+.profile-section {
+    margin-top: 25px;
+}
+
+.profile-section h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.profile-listings,
+.profile-reviews {
+    padding: 22px;
+    background: #281B35;
+    border: 1px solid #432653;
+    border-radius: 15px;
+    color: #B9A8C9;
+}
+
+@media (max-width: 480px) {
+    .profile-main-card {
+        padding: 16px;
+        gap: 13px;
+    }
+
+    .profile-main-card .profile-avatar {
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
+    }
+
+    .profile-user-main h2 {
+        font-size: 19px;
+    }
+
+    .profile-statistics {
+        gap: 7px;
+    }
+
+    .profile-stat-card {
+        padding: 15px 3px;
+    }
+}
+    
 </style>
 </head>
 
