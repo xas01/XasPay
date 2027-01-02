@@ -968,7 +968,19 @@ footer {
         padding: 15px 3px;
     }
 }
-    
+   /* LOCK BACKGROUND SCROLL */
+
+html.profile-open,
+body.profile-open {
+    overflow: hidden !important;
+    height: 100%;
+}
+
+.profile-page {
+    height: 100dvh;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+} 
 </style>
 </head>
 
@@ -1325,6 +1337,8 @@ function closeModals() {
     document.getElementById("loginModal").classList.remove("active");
     document.getElementById("registerModal").classList.remove("active");
     document.getElementById("profilePage").classList.remove("active");
+    document.documentElement.classList.remove("profile-open");
+document.body.classList.remove("profile-open");
 }
 
 document.querySelector(".login").onclick = openLogin;
@@ -1682,7 +1696,8 @@ window.openProfile = async function() {
         username.charAt(0).toUpperCase();
 
     document.getElementById("profilePage").classList.add("active");
-
+document.documentElement.classList.add("profile-open");
+document.body.classList.add("profile-open");
     userDropdown.style.display = "none";
 
     await loadProfileActivity(user.id);
